@@ -19,7 +19,20 @@
   padding: 5rem clamp(1rem, 3vw, 2.5rem);
 }
 
+/* ── Step 2 scope image ── */
+.scope-photo {
+  margin: 1.15rem 0 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(245,245,247,0.04);
+}
 
+.scope-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 /* ── Hero section ── */
 .blog-hero {
@@ -92,6 +105,49 @@
   border: 1px solid var(--border);
   border-radius: 14px;
   background: #fff;
+}
+
+.hero-project-visuals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin: 1.5rem auto 0;
+}
+
+.hero-concept-column {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.hero-project-visuals .blog-hero-image,
+.hero-project-visuals .poster-figure {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.hero-transition-image {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.hero-transition-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-transition-image figcaption {
+  padding: 8px 10px;
+  color: var(--text2);
+  font-size: 0.8rem;
+  text-align: center;
 }
 
 .blog-motivation-image {
@@ -173,7 +229,12 @@
   position: relative;
   padding: 24px 20px 32px;
 }
-.stop[data-step="5"] {
+.stop[data-step="3"],
+.stop[data-step="4"] {
+  grid-column: 1 / -1;
+}
+.stop[data-step="5"],
+.stop[data-step="6"] {
   grid-column: 1 / -1;
 }
 
@@ -266,6 +327,22 @@
   width: 100%;
   height: auto;
 }
+.research-subsection-title {
+  margin: 16px 0 0;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.research-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.research-gallery > div { min-width: 0; }
+.research-gallery .research-subsection-title { margin-top: 8px; }
+.research-gallery .research-figure { margin-top: 8px; }
 
 /* ── U-turn connector ── */
 .u-connector {
@@ -334,6 +411,14 @@ ul.q li:before {
   width: 100%;
   max-width: none;
   min-height: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  padding: 10px 10px 8px;
+}
+
+.objective-board .note strong {
+  font-weight: 800;
+  color: #111112;
 }
 .note:nth-child(5n+1){background:#f5f5f7;transform:rotate(-2deg)}
 .note:nth-child(5n+2){background:#e8e8ed;transform:rotate(1.5deg)}
@@ -436,6 +521,60 @@ ul.q li:before {
   color: var(--text2);
   line-height: 1.5;
 }
+.iteration-loop {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg2);
+  color: var(--text2);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.iteration-loop svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--green);
+}
+.iteration-loop p { margin: 0; }
+.calculation-section {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg2);
+}
+.calculation-section + .calculation-section { margin-top: 12px; }
+.calculation-section h4 {
+  margin: 0 0 4px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.calculation-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.calculation-gallery > li {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.08);
+}
+.calculation-gallery .calculation-figure {
+  margin-top: 8px;
+}
+.calculation-gallery .result-caption {
+  font-size: 0.72rem;
+}
 .software-tools-figure {
   width: min(100%, 300px);
   margin: 10px auto 0;
@@ -449,6 +588,24 @@ ul.q li:before {
   width: 100%;
   height: auto;
 }
+.calculation-copy {
+  margin-top: 8px;
+  color: var(--text2);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+.calculation-figure {
+  margin: 10px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+.calculation-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .hardware-figure {
   margin: 8px 10px 12px;
   overflow: hidden;
@@ -456,6 +613,38 @@ ul.q li:before {
   background: #fff;
 }
 .hardware-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.poster-figure {
+  max-width: 560px;
+  margin: 16px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+.poster-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.result-video {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #000;
+}
+.simulation-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.result-video video {
   display: block;
   width: 100%;
   height: auto;
@@ -555,7 +744,11 @@ body.light-mode .pile {
   .blog-intro { grid-template-columns: 1fr; gap: 1.5rem; }
   .blog-motivation-image { width: min(100%, 360px); }
   .blog-lede { max-width: 540px; margin: 0 auto; text-align: center; }
+  .hero-project-visuals { grid-template-columns: 1fr; }
   .route-map { grid-template-columns: 1fr; }
+  .calculation-gallery { grid-template-columns: 1fr; }
+  .research-gallery { grid-template-columns: 1fr; }
+  .simulation-videos { grid-template-columns: 1fr; }
   .u-connector { display: none; }
   .stop { padding: 12px 0 20px; }
   .stop::before {
@@ -635,10 +828,22 @@ body.light-mode .pile {
         <img src="assets/images/robot-motivation-challenges.png" alt="Illustration of ground robot mobility limits and aerial robot endurance and stability limits in rubble">
       </figure>
     </div>
-    <figure class="blog-hero-image">
-      <img src="assets/images/uav-ugv-robot-concept.png" alt="UAV-UGV robot design progressing from a wheeled ground robot to a quadcopter">
-      <figcaption>UAV-UGV robot design progressing from a wheeled ground robot to a quadcopter</figcaption>
-    </figure>
+    <div class="hero-project-visuals">
+      <div class="hero-concept-column">
+        <figure class="hero-transition-image">
+          <img src="assets/images/uav-ugv-transition-concept.png" alt="Concept illustration of a wheeled ground robot crossing rubble, transforming into a quadcopter, and continuing over an obstacle">
+          <figcaption>Concept</figcaption>
+        </figure>
+        <figure class="blog-hero-image">
+          <img src="assets/images/uav-ugv-robot-concept.png" alt="UAV-UGV robot concept progressing from a wheeled ground robot to a quadcopter">
+          <figcaption>UAV-UGV robot concept progressing from a wheeled ground robot to a quadcopter.</figcaption>
+        </figure>
+      </div>
+      <figure class="poster-figure">
+        <img src="assets/images/morphobot-project-poster.png" alt="Morphobot project poster summarizing its motivation, objectives, design, implementation, testing, deliverables, and impact">
+        <figcaption class="result-caption">Morphobot project poster</figcaption>
+      </figure>
+    </div>
 
     <div class="track-wrap">
       <div class="track" aria-hidden="true">
@@ -685,15 +890,23 @@ body.light-mode .pile {
         <div class="stop-card">
           <h2>Define objectives and scope</h2>
           <p>After spending two months researching and learning new tools without really knowing where the project would go, we decided to define objectives and scope. This helped us understand what we wanted to achieve and stick to the plan.</p>
+          <div style="margin-bottom: 0.8rem; display:flex; justify-content:center; align-items:center; gap:8px; color:var(--text2); font-family:'DM Mono', monospace; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase;">
+            <span>Objective</span>
+          </div>
           <div class="board objective-board" role="list">
-            <span class="note" role="listitem"><strong>Design and fabricate</strong> the mechanical structure for both ground and aerial operation.</span>
-            <span class="note" role="listitem"><strong>Develop the transformation mechanism</strong> so the robot can switch between UGV and UAV modes.</span>
-            <span class="note" role="listitem"><strong>Develop the control system</strong> using RC, flight controller, and ROS 2.</span>
+            <span class="note" role="listitem"><strong>Design and fabricate</strong> the mechanical structure for both ground and aerial operation using utilizing "appendage repurposing".</span>
+            <span class="note" role="listitem"><strong>Develop the control system</strong> using Remote Control, flight controller, and ROS 2.</span>
             <span class="note" role="listitem"><strong>Integrate sensors and onboard computing</strong> for robot operation and data processing.</span>
             <span class="note" role="listitem"><strong>Add visual inspection</strong> to detect objects and obstacles.</span>
             <span class="note" role="listitem"><strong>Create a web interface</strong> to view the robot's camera feed and detection results in real time.</span>
             <span class="note" role="listitem"><strong>Test the robot</strong> to see how well it moves, transforms, operates, and performs inspection.</span>
           </div>
+          <div style="margin-top: 0.9rem; display:flex; justify-content:center; align-items:center; gap:8px; color:var(--text2); font-family:'DM Mono', monospace; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase;">
+            <span>Scope</span>
+          </div>
+          <figure class="scope-photo">
+            <img src="assets/images/project-scope-overview.png" alt="Project scope overview showing mechanical, control, AI perception, and validation workstreams">
+          </figure>
         </div>
       </div>
     </div>
@@ -710,7 +923,7 @@ body.light-mode .pile {
       </svg>
     </div>
 
-    <!-- ─── Row 2: Steps 3 → 4 ─── -->
+    <!-- ─── Row 2: Steps 3 and 4 stacked ─── -->
     <div class="route-row">
       <div class="stop" data-step="3">
         <div class="station">
@@ -720,10 +933,98 @@ body.light-mode .pile {
           <h2>Reverse Engineering</h2>
           <p>After defining the scope, I have to do background research again.</p>
           <ol class="timeline">
-            <li class="tl-item"><span class="mk">1</span><div class="tl-body"><h3>Research + reverse engineer</h3><ul class="tasks"><li>Look up how existing UAV and UGV robots are built</li></ul></div></li>
+            <li class="tl-item">
+              <span class="mk">1</span>
+              <div class="tl-body">
+                <h3>Research + reverse engineer</h3>
+                <ul class="tasks"><li>Study how existing UAV and UGV robots are built.</li></ul>
+                <div class="research-gallery">
+                  <div>
+                    <h4 class="research-subsection-title">The Mathematics of a Quadcopter and Frame Geometries</h4>
+                    <figure class="research-figure">
+                      <img src="assets/images/quadcopter-mathematics-frame-geometries.png" alt="Quadcopter diagram explaining six degrees of freedom and how vertical thrust, pitch, and yaw are controlled by the four rotors">
+                    </figure>
+                  </div>
+                  <div>
+                    <h4 class="research-subsection-title">Differential Drive Theory for UGV</h4>
+                    <figure class="research-figure">
+                      <img src="assets/images/ugv-differential-drive-theory.png" alt="Differential-drive kinematics diagram showing wheel velocities, robot velocity, turning radius, and instantaneous center of rotation">
+                    </figure>
+                  </div>
+                  <div>
+                    <h4 class="research-subsection-title">PX4 Flight Control System</h4>
+                    <figure class="research-figure">
+                      <img src="assets/images/px4-flight-control-system.png" alt="System diagram showing ROS commands passing through the MAVROS bridge to PX4 telemetry and the aerial platform">
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </li>
             <li class="tl-item"><span class="mk">2</span><div class="tl-body"><h3>Learn UGV and UAV</h3><ul class="tasks"><li>Learn how a ground robot moves and steers</li><li>Learn how a drone flies and stays stable</li></ul></div></li>
-            <li class="tl-item"><span class="mk">3</span><div class="tl-body"><h3>Do the calculations</h3><ul class="tasks"><li>Work out weight, Electrical System & Design, power and battery needs</li></ul></div></li>
-            <li class="tl-item"><span class="mk">4</span><div class="tl-body"><h3>Prepare materials</h3><ul class="tasks"><li>Turn calculations into component list</li></ul></div></li>
+            <li class="tl-item">
+              <span class="mk">3</span>
+              <div class="tl-body">
+                <h3>Do the calculations</h3>
+                <section class="calculation-section">
+                  <h4>Mechanical Design</h4>
+                  <ul class="tasks calculation-gallery">
+                    <li>
+                      Payload and Mission-Specific Requirements
+                      <figure class="calculation-figure">
+                        <img src="assets/images/prototype-weight-distribution.png" alt="Pie chart showing the proposed prototype's weight distribution: motor 76.6%, controller 16.1%, body 4.4%, and motor 1.9%">
+                        <figcaption class="result-caption">Weight Distribution Chart of the Proposed Prototype</figcaption>
+                      </figure>
+                    </li>
+                    <li>
+                      Central Chassis and Structural Fabrication
+                      <figure class="calculation-figure">
+                        <img src="assets/images/central-chassis-design.png" alt="CAD views of the robot's central chassis structure, shown in isometric and top views">
+                      </figure>
+                    </li>
+                    <li>
+                      Appendage and Drivetrain Assembly
+                      <figure class="calculation-figure">
+                        <img src="assets/images/appendage-repurposing-design.png" alt="CAD illustrations of the robot's appendage and drivetrain assembly in ground wheel and aerial propeller configurations">
+                      </figure>
+                    </li>
+                    <li>
+                      Multi-Model Design Overview
+                      <figure class="calculation-figure">
+                        <img src="assets/images/multi-model-design-overview.png" alt="CAD renderings of the transformable robot in ground vehicle and quadcopter configurations">
+                      </figure>
+                    </li>
+                  </ul>
+                </section>
+                <section class="calculation-section">
+                  <h4>Electrical System and Design</h4>
+                  <ul class="tasks">
+                    <li>Power and battery requirements</li>
+                    <li>Hover-time estimate</li>
+                    <li>Servo Motor Current Analysis</li>
+                    <li>BLDC Motor Current Analysis</li>
+                  </ul>
+                  <p class="calculation-copy">To check the calculations, eCalc was used to estimate hover time using T-Motor efficiency data.</p>
+                  <figure class="calculation-figure">
+                    <img src="assets/images/flight-time-ecalc-calculation.png" alt="T-Motor propeller test data and eCalc multicopter calculator inputs used to estimate hover time">
+                    <figcaption class="result-caption">T-Motor propeller data and eCalc hover-time estimate.</figcaption>
+                  </figure>
+                </section>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="mk">4</span>
+              <div class="tl-body">
+                <h3>Prepare materials</h3>
+                <ul class="tasks"><li>Turn calculations into a component list.</li></ul>
+                <div class="iteration-loop">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 7v5h-5M4 17v-5h5"/>
+                    <path d="M5.6 9A7 7 0 0 1 18 6.5L20 12M4 12l2 5.5A7 7 0 0 0 18.4 15"/>
+                  </svg>
+                  <p>Repeat steps 3–4: revisit the calculations as materials are selected, then refine the materials until the design meets its weight and power targets.</p>
+                </div>
+              </div>
+            </li>
             <li class="tl-item"><span class="mk">5</span><div class="tl-body"><h3>Software stack</h3><ul class="tasks"><li>Pick the software and simulation</li></ul><figure class="software-tools-figure"><img src="assets/images/software-tools-stack.png" alt="Software and design tools: SolidWorks for CAD, eCalc for quadcopter calculations, ROS 2 middleware, PX4 Autopilot firmware, and Roboflow for image annotation"></figure></div></li>
           </ol>
         </div>
@@ -748,7 +1049,7 @@ body.light-mode .pile {
             </div>
             <div class="pile p2"><b class="tag">Software Integration</b>
 
-              <p class="h">learn</p><ul class="ml learn"><li>Software-in-the-Loop (SITL) simulation </li><li>Firmware</li><li>Drone control</li><li>Mobile Robot control</li><li>Remote control module</li></ul>
+              <p class="h">learn</p><ul class="ml learn"><li>Software-in-the-Loop (SITL) simulation </li><li>PX4 Firmware Architecture</li><li>Drone control</li><li>Mobile Robot control ROS 2 Controller</li><li>Remote control module</li></ul>
             </div>
           </div>
           <figure class="hardware-figure"><img src="assets/images/system-architecture.png" alt="System architecture diagram showing communication, power, controller, low-level control, and visual inspection subsystems"></figure>
@@ -769,14 +1070,40 @@ body.light-mode .pile {
       </svg>
     </div>
 
-    <!-- ─── Row 3: Steps 5 → 6 (left to right) ─── -->
+    <!-- ─── Row 3: Simulation, then results ─── -->
     <div class="route-row">
       <div class="stop" data-step="5">
         <div class="station">
           <div class="station-num">05</div>
         </div>
         <div class="stop-card">
-          <h2>Ta da da !! Final product</h2>
+          <h2>Simulation</h2>
+          <p>Software-in-the-loop (SITL) validation of the transformable robot before physical prototype testing.</p>
+          <div class="simulation-videos">
+            <figure class="result-video">
+              <video controls preload="metadata" aria-label="Morphing sequence from UGV to UAV performed in the SITL environment using ROS 2 control">
+                <source src="assets/videos/sitl-morphing-ugv-to-uav.mp4" type="video/mp4">
+                Your browser does not support the video element.
+              </video>
+              <figcaption class="result-caption"><strong>Morphing sequence (UGV to UAV)</strong><br>Performed in the SITL environment using ROS 2 control.</figcaption>
+            </figure>
+            <figure class="result-video">
+              <video controls preload="metadata" aria-label="UAV simulation in Gazebo">
+                <source src="assets/videos/uav-simulation-gazebo.mp4" type="video/mp4">
+                Your browser does not support the video element.
+              </video>
+              <figcaption class="result-caption"><strong>UAV Simulation in Gazebo</strong></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop" data-step="6">
+        <div class="station">
+          <div class="station-num">06</div>
+        </div>
+        <div class="stop-card">
+          <h2>Results</h2>
           <p>After several tests and failures, I finally got the robot working!</p>
           <figure class="hardware-figure">
             <img src="assets/images/final-product.png" alt="The completed transformable UAV-UGV robot in ground, transition, and aerial configurations">
